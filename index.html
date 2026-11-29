@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>55 лет — С юбилеем!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #14110e;
+      --paper: #f3ebe0;
+      --warm: #c9a27a;
+      --gold: #d4a84b;
+      --ash: #9a9086;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: "Manrope", sans-serif;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .deck {
+      height: 100%;
+      height: 100dvh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+      padding: clamp(0.75rem, 2vw, 1.5rem) clamp(2.5rem, 6vw, 4rem) 3.5rem;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 35%, #2c241c 0%, transparent 60%),
+        var(--ink);
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .slide-media {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 0;
+      max-height: calc(100dvh - 160px);
+    }
+
+    .slide-media img {
+      max-width: 100%;
+      max-height: calc(100dvh - 160px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      border-radius: 2px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+      filter: none;
+    }
+
+    .slide.gray .slide-media img {
+      filter: grayscale(100%) contrast(1.05);
+    }
+
+    .slide-copy {
+      flex: 0 0 auto;
+      text-align: center;
+      padding: 0.25rem 0.5rem 0;
+      max-width: 640px;
+      width: 100%;
+    }
+
+    .slide-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 0.4rem;
+    }
+
+    .slide-wish {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.15rem, 3.2vw, 1.75rem);
+      font-style: italic;
+      line-height: 1.4;
+      color: #f0e6d8;
+    }
+
+    /* Hero / text-only slides */
+    .slide.hero,
+    .slide.text-slide,
+    .slide.finale {
+      grid-template-rows: 1fr;
+      place-items: center;
+      text-align: center;
+    }
+
+    .hero-inner, .text-inner, .finale-inner {
+      max-width: 640px;
+      padding: 1rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-number {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(6rem, 22vw, 12rem);
+      font-weight: 700;
+      line-height: 0.85;
+      background: linear-gradient(160deg, #f5ead8 10%, var(--gold) 50%, var(--warm) 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.25em;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.5rem, 4.5vw, 2.6rem);
+      font-style: italic;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-sub {
+      color: var(--ash);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+    }
+
+    .text-inner .slide-wish {
+      font-size: clamp(1.35rem, 3.8vw, 2.1rem);
+      margin-bottom: 1rem;
+    }
+
+    .text-inner .wish-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem 1.4rem;
+      margin-top: 1.25rem;
+    }
+
+    .text-inner .wish-list li {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--warm);
+    }
+
+    .text-inner .wish-list li::before {
+      content: "✦ ";
+      color: var(--gold);
+    }
+
+    .finale-inner .hero-number {
+      font-size: clamp(3rem, 12vw, 5.5rem);
+    }
+
+    .gift-wrap {
+      margin: 0.85rem auto;
+      max-width: min(280px, 70vw);
+      max-height: 42vh;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(212, 168, 75, 0.4),
+        0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .gift-wrap img {
+      width: 100%;
+      max-height: 42vh;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      background: #1a0e0a;
+    }
+
+    .gift-label {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      margin: 0.6rem 0 0.5rem;
+    }
+
+    .finale-msg {
+      color: #cfc4b4;
+      font-weight: 300;
+      font-size: 0.98rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .finale-sign {
+      font-family: "Cormorant Garamond", serif;
+      color: var(--warm);
+      font-size: 1.1rem;
+    }
+
+    .confetti {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .confetti i {
+      position: absolute;
+      top: -20px;
+      width: 6px;
+      height: 10px;
+      opacity: 0;
+      border-radius: 1px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0); opacity: 0; }
+      10% { opacity: 0.85; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    .finale-inner { position: relative; z-index: 2; }
+
+    /* Controls */
+    .ui {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .progress {
+      position: absolute;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--warm), var(--gold));
+      transition: width 0.35s ease;
+    }
+
+    .counter {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      color: var(--ash);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-btn {
+      pointer-events: auto;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(243, 235, 224, 0.2);
+      background: rgba(20, 17, 14, 0.55);
+      color: var(--paper);
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.25rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s, border-color 0.2s;
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-btn:hover {
+      background: rgba(212, 168, 75, 0.2);
+      border-color: var(--gold);
+    }
+
+    .nav-btn.prev { left: 0.75rem; }
+    .nav-btn.next { right: 0.75rem; }
+
+    .hint {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ash);
+      white-space: nowrap;
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 2.6rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.4rem;
+      pointer-events: auto;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 90vw;
+    }
+
+    .dots button {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(243, 235, 224, 0.25);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .dots button.active {
+      background: var(--gold);
+      transform: scale(1.35);
+    }
+
+    @media (max-width: 640px) {
+      .nav-btn { width: 38px; height: 38px; font-size: 1.1rem; }
+      .nav-btn.prev { left: 0.35rem; }
+      .nav-btn.next { right: 0.35rem; }
+      .hint { display: none; }
+      .slide { padding: 0.75rem 0.5rem 3.5rem; }
+      .gift-wrap { max-width: 200px; max-height: 36vh; }
+      .gift-wrap img { max-height: 36vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+
+    <!-- 0: Hero -->
+    <section class="slide hero active" data-slide="0">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">Юбилей</p>
+        <div class="hero-number">55</div>
+        <h1 class="hero-title">С днём рождения, дедушка!</h1>
+        <p class="hero-sub">Любимому мужу, папе и дедушке</p>
+      </div>
+    </section>
+
+    <!-- 1: Childhood gray -->
+    <section class="slide gray" data-slide="1">
+      <div class="slide-media">
+        <img src="80655a88-8cd8-4743-aa7f-a0e5f55514b0.jpg" alt="Детство" />
+      </div>
+      <div class="slide-copy">
+        <p class="slide-label">Детство</p>
+        <p class="slide-wish">Пусть в душе всегда остаётся этот светлый мальчик — смелый, добрый и настоящий.</p>
+      </div>
+    </section>
+
+    <!-- 2: Youth gray -->
+    <section class="slide gray" data-slide="2">
+      <div class="slide-media">
+        <img src="935a6fe9-c7b8-404a-b5db-c01fe758b3b4.jpg" alt="Молодость" />
+      </div>
+      <div class="slide-copy">
+        <p class="slide-label">Молодость</p>
+        <p class="slide-wish">Желаем тебе сил и азарта молодости — чтобы каждый день был полон жизни.</p>
+      </div>
+    </section>
+
+    <!-- 3: Navy gray -->
+    <section class="slide gray" data-slide="3">
+      <div class="slide-media">
+        <img src="7861890e-d8c0-4809-9467-11ef21f6a1f4.jpg" alt="Служба" />
+      </div>
+      <div class="slide-copy">
+        <p class="slide-label">Служба</p>
+        <p class="slide-wish">За характер, закалённый годами. Пусть гордость и достоинство всегда будут с тобой.</p>
+      </div>
+    </section>
+
+    <!-- 4: Embankment -->
+    <section class="slide" data-slide="4">
+      <div class="slide-media">
+        <img src="3bc96e8a-725f-49f0-90a9-a816c037b611.jpg" alt="Набережная" />
+      </div>
+      <div class="slide-copy">
+        <p class="slide-label">Стиль</p>
+        <p class="slide-wish">Пусть жизнь будет спокойной, как эта набережная — с красивым горизонтом впереди.</p>
+      </div>
+    </section>
+
+    <!-- 5: Bear -->
+    <section class="slide" data-slide="5">
+      <div class="slide-media">
+        <img src="1642b182-83ce-489a-8390-d24494cdfaec.jpg" alt="Улыбка" />
+      </div>
+      <div class="slide-copy">
+        <p class="slide-label">Радость</p>
+        <p class="slide-wish">Пусть улыбка не сходит с лица — как на этом кадре, полном тепла и света.</p>
+      </div>
+    </section>
+
+    <!-- 6: Ship -->
+    <section class="slide" data-slide="6">
+      <div class="slide-media">
+        <img src="59d170df-4cec-4f8a-be3e-724a6f79a471.jpg" alt="У корабля" />
+      </div>
+      <div class="slide-copy">
+        <p class="slide-label">Путешествия</p>
+        <p class="slide-wish">Новых дорог, ярких впечатлений и моря впереди — в прямом и переносном смысле!</p>
+      </div>
+    </section>
+
+    <!-- 7: Campfire -->
+    <section class="slide" data-slide="7">
+      <div class="slide-media">
+        <img src="140975e2-bf2e-41f2-9f2d-e65a9db00576.jpg" alt="У костра" />
+      </div>
+      <div class="slide-copy">
+        <p class="slide-label">Уюта</p>
+        <p class="slide-wish">Пусть рядом всегда будут близкие люди и тёплые вечера — как у этого костра.</p>
+      </div>
+    </section>
+
+    <!-- 8: Formal family -->
+    <section class="slide" data-slide="8">
+      <div class="slide-media">
+        <img src="9d37f852-b560-4c82-abfa-ea77ef8da8cc.jpg" alt="Семья" />
+      </div>
+      <div class="slide-copy">
+        <p class="slide-label">Семья</p>
+        <p class="slide-wish">Семья — твоя главная награда. Пусть любовь близких окружает тебя каждый день.</p>
+      </div>
+    </section>
+
+    <!-- 9: Two men -->
+    <section class="slide" data-slide="9">
+      <div class="slide-media">
+        <img src="dddffab9-3faf-4baa-b114-574b14074845.jpg" alt="Дружба" />
+      </div>
+      <div class="slide-copy">
+        <p class="slide-label">Дружба</p>
+        <p class="slide-wish">Верных друзей, крепкого плеча рядом и разговоров, которые согревают душу.</p>
+      </div>
+    </section>
+
+    <!-- 10: Birthday home -->
+    <section class="slide" data-slide="10">
+      <div class="slide-media">
+        <img src="d0a6b4c6-043a-4132-abc3-111d138f5c0f.jpg" alt="Праздник" />
+      </div>
+      <div class="slide-copy">
+        <p class="slide-label">Праздник</p>
+        <p class="slide-wish">Пусть праздники не заканчиваются — и дом всегда будет полон смеха и гостей.</p>
+      </div>
+    </section>
+
+    <!-- 11: With baby outdoor -->
+    <section class="slide" data-slide="11">
+      <div class="slide-media">
+        <img src="deeca5e5-c277-445c-983f-210284768fe9.jpg" alt="С внуком" />
+      </div>
+      <div class="slide-copy">
+        <p class="slide-label">Внуки</p>
+        <p class="slide-wish">На руках — целое счастье. Пусть внуки дарят тебе радость ещё долгие-долгие годы.</p>
+      </div>
+    </section>
+
+    <!-- 12: With baby couch -->
+    <section class="slide" data-slide="12">
+      <div class="slide-media">
+        <img src="3dc71e0d-0039-45e8-ad71-3699db5795a5.jpg" alt="Дома с внуком" />
+      </div>
+      <div class="slide-copy">
+        <p class="slide-label">Тепло</p>
+        <p class="slide-wish">Самые тёплые моменты — дома. Пусть в доме всегда будет мир, уют и любовь.</p>
+      </div>
+    </section>
+
+    <!-- 13: Cake -->
+    <section class="slide" data-slide="13">
+      <div class="slide-media">
+        <img src="ea982be8-72cd-4092-a341-f6b6f0e16b6c.jpg" alt="Папа №1" />
+      </div>
+      <div class="slide-copy">
+        <p class="slide-label">Папа №1</p>
+        <p class="slide-wish">Ты — самый лучший. Спасибо за заботу, силу и пример. Мы гордимся тобой!</p>
+      </div>
+    </section>
+
+    <!-- 14: Main wish -->
+    <section class="slide text-slide" data-slide="14">
+      <div class="text-inner">
+        <p class="slide-label">От всей семьи</p>
+        <p class="slide-wish">
+          Пусть в 55 лет сердце бьётся так же сильно, как в молодости.
+          Пусть здоровье будет крепким, дом — тёплым, а рядом всегда будут
+          те, кто любит тебя без условий — жена, дети и внуки.
+        </p>
+        <p class="slide-wish">
+          Спасибо за силу, за заботу, за пример. Ты — наша опора. С юбилеем!
+        </p>
+        <ul class="wish-list">
+          <li>Здоровья</li>
+          <li>Радости</li>
+          <li>Любви</li>
+          <li>Долгих лет</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 15: Gift -->
+    <section class="slide finale" data-slide="15">
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <div class="finale-inner">
+        <div class="hero-number">55</div>
+        <h2 class="hero-title">С юбилеем, дедушка!</h2>
+        <div class="gift-wrap">
+          <img src="podarok.png" alt="Лучший дедушка" />
+        </div>
+        <p class="gift-label">Твой подарок</p>
+        <p class="finale-msg">Любимому мужу, папе и дедушке — с днём рождения.</p>
+        <p class="finale-sign">С любовью, твоя семья ♥</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="ui">
+    <div class="progress" id="progress"></div>
+    <div class="counter" id="counter">1 / 16</div>
+    <button class="nav-btn prev" id="prev" aria-label="Назад">‹</button>
+    <button class="nav-btn next" id="next" aria-label="Вперёд">›</button>
+    <div class="dots" id="dots"></div>
+    <p class="hint">← → или клик</p>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const total = slides.length;
+      const progress = document.getElementById("progress");
+      const counter = document.getElementById("counter");
+      const dotsBox = document.getElementById("dots");
+      const confettiBox = document.getElementById("confetti");
+      let index = 0;
+      let confettiDone = false;
+      let touchX = null;
+
+      slides.forEach((_, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", "Слайд " + (i + 1));
+        if (i === 0) b.classList.add("active");
+        b.addEventListener("click", () => go(i));
+        dotsBox.appendChild(b);
+      });
+      const dots = Array.from(dotsBox.querySelectorAll("button"));
+
+      function go(n) {
+        index = (n + total) % total;
+        slides.forEach((s, i) => s.classList.toggle("active", i === index));
+        dots.forEach((d, i) => d.classList.toggle("active", i === index));
+        progress.style.width = ((index + 1) / total) * 100 + "%";
+        counter.textContent = (index + 1) + " / " + total;
+
+        if (index === total - 1 && !confettiDone) {
+          confettiDone = true;
+          const colors = ["#d4a84b", "#c9a27a", "#f3ebe0", "#8b7355", "#e8d5a3"];
+          for (let i = 0; i < 42; i++) {
+            const el = document.createElement("i");
+            el.style.left = Math.random() * 100 + "%";
+            el.style.background = colors[i % colors.length];
+            el.style.animationDuration = 2.6 + Math.random() * 2.6 + "s";
+            el.style.animationDelay = Math.random() * 1.8 + "s";
+            el.style.width = 4 + Math.random() * 6 + "px";
+            el.style.height = 6 + Math.random() * 10 + "px";
+            confettiBox.appendChild(el);
+          }
+        }
+      }
+
+      document.getElementById("prev").addEventListener("click", () => go(index - 1));
+      document.getElementById("next").addEventListener("click", () => go(index + 1));
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+          e.preventDefault();
+          go(index + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          go(index - 1);
+        } else if (e.key === "Home") {
+          go(0);
+        } else if (e.key === "End") {
+          go(total - 1);
+        }
+      });
+
+      document.addEventListener("wheel", (e) => {
+        if (Math.abs(e.deltaY) < 20) return;
+        if (e.deltaY > 0) go(index + 1);
+        else go(index - 1);
+      }, { passive: true });
+
+      document.addEventListener("touchstart", (e) => {
+        touchX = e.changedTouches[0].clientX;
+      }, { passive: true });
+
+      document.addEventListener("touchend", (e) => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) < 40) return;
+        if (dx < 0) go(index + 1);
+        else go(index - 1);
+      }, { passive: true });
+
+      go(0);
+    })();
+  </script>
+</body>
+</html>
